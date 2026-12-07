@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<script>
+  import "../scripts/form.js";
+</script>
+
+<Layout>
+  <article>
+    <h1>Contact Me</h1>
+    <p>
+      Use the form below if you want to contact me. Please give me{" "}
+      <strong>2 days</strong> to respond. If I don't respond within 2 days{" "}
+      <em>please don't hestitate</em> to contact me again!
+    </p>
+    <section id="form-section">
+      <form id="contact-form" action="https://httpbin.org/post" method="post">
+        <form-field>
+          <label for="name">
+            Name <span class="required-q">*</span>
+          </label>
+          <small>1-100 characters</small>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autofocus
+            required
+            minlength="1"
+            maxlength="100"
+            autocomplete="name"
+            aria-describedby="name-error"
+          />
+          <field-error>Please enter your name (1-100 characters)</field-error>
+          <br />
+        </form-field>
+
+        <form-field>
+          <label for="email">
+            Email <span class="required-q">*</span>
+          </label>
+          <small>2-500 characters</small>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            aria-describedby="email-error"
+          />
+          <field-error>
+            Please enter a valid email address of form{" "}
+            <code>user@email.address</code>
+          </field-error>
+          <br />
+        </form-field>
+
+        <form-field>
+          <label for="subject">
+            Subject <span class="required-q">*</span>
+          </label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            required
+            minlength="2"
+            maxlength="500"
+            aria-describedby="subject-error"
+          />
+          <field-error>Please enter a subject (2-500 characters)</field-error>
+          <br />
+        </form-field>
+
+        <form-field>
+          <label for="category">
+            Category <span class="required-q">*</span>
+          </label>
+          <select
+            id="category"
+            name="category"
+            required
+            aria-describedby="category-error"
+          >
+            <option value="" disabled>
+              Select a category...
+            </option>
+            <hr />
+            <option value="general">General Inquiry</option>
+            <option value="recruitment">Recruitment</option>
+            <option value="feedback">Feedback</option>
+            <option value="bug">Bug Report</option>
+            <option value="other">Other</option>
+          </select>
+          <br />
+        </form-field>
+
+        <form-field>
+          <!-- <label for="possible_bot">Possible bot</label> -->
+          <input type="hidden" name="possible_bot" value="true" />
+        </form-field>
+
+        <form-field>
+          <input type="hidden" id="form-errors" name="form-errors" />
+        </form-field>
+
+        <form-field>
+          <label for="comments">
+            Comments <span class="required-q">*</span>
+          </label>
+          <small>10-1000 characters</small>
+          <textarea
+            id="comments"
+            name="comments"
+            required
+            minlength="10"
+            maxlength="1000"
+            aria-describedby="comments-error comments-count"
+          ></textarea>
+          <field-error>
+            Please enter your message (10-1000 characters)
+          </field-error>
+          <br />
+        </form-field>
+
+        <section id="error-area" aria-live="polite" hidden>
+          <h2>Error Messages</h2>
+          <p id="name-error"></p>
+          <p id="email-error"></p>
+          <p id="subject-error"></p>
+          <p id="category-error"></p>
+          <p id="comments-error"></p>
+        </section>
+
+        <section id="info-area" hidden>
+          <h2>Comments Information</h2>
+          <p id="comments-count"></p>
+        </section>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </article>
+</Layout>

@@ -1,0 +1,53 @@
+---
+import '../styles/styles.css';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro Basics</title>
+
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Tristin Xie Home Page</title>
+		<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+		<!-- <script src="theme.js" defer></script> -->
+		<script is:inline>
+			try {
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+			} catch (error) {
+        // Use default light theme
+			}
+		</script>
+    <script>
+      import "../scripts/theme.js"
+    </script>
+	</head>
+	<body>
+		<header>
+			<Nav />
+		</header>
+
+		<main>
+			<noscript>
+				<div>
+					<strong>Your JavaScript is off! Some interactive features may require JavaScript to be on.</strong>
+				</div>
+			</noscript>
+			<slot />
+		</main>
+
+		<Footer />
+	</body>
+</html>

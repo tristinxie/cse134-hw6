@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+---
+<script>
+  import '../scripts/project-card-dog.js'
+</script>
+<Layout>
+	<article>
+    <h1>Experiments</h1>
+    <section>
+      <p>This page is where I experiment with web technologies! Feel free to look around!</p>
+    </section>
+    <section>
+      <h2>Project Card with Dog CEO API</h2>
+      <section id="post-section">
+        <noscript>
+          <h1>Enable JavaScript to view the interactive cards</h1>
+        </noscript>
+        <project-card project="blogReact" compact></project-card>
+        <project-card project="blogEMC" compact></project-card>
+      </section>
+    </section>
+  </article>
+</Layout>

@@ -1,20 +1,14 @@
-# Homework 5 - Web Components, APIs, and Static Site Generation.
-
-## SSG Exercise
-### Folder
-```
-./ssg-exercise
-```
-### Pages
+# Homework 5: Astro Exercise
+## Pages
 - Home: /
 - About: /profile/
 
 Other pages are linked in nav but do not work.
 
-### Shared Component
+## Shared Component
 The footer is defined `src/components/Footer.astro` and is used by both pages.
 
-### Run Instructions
+## Run Instructions
 Install dependencies:
 ```
 npm install
@@ -35,23 +29,49 @@ Preview generated site:
 npm run preview
 ```
 
-## Design and Visitor Task Flow
-### Project Cards
-The custom `<project-card>` Web Component allows us to easily define new blog or project posts on my portfolio in a reusable way. It allows users to easily explore them on my blog page. Each card has collapsible descriptions which is all controlled by an external button. The toggled preference is saved in localStorage. The hero image for the post supports multiple images and can be scrolled through with a previous and next button. To read the post, the user can click on the Read link to be taken to the article.
+# Astro Starter Kit: Basics
 
-### Dog CEO API
-For fun and whimsy each `<project-card>` contains a "Surprise Me with a Dog!" Button which uses the Dog CEO API to fetch a random dog image and appends it to the image list for that project card. 
-
-When the user clicks the button we track the status of the request and it is displayed in the same status paragraph for the image number we are on. 
-
-Fetch from `https://dog.ceo/api/breeds/image/random` which returns something like:
+```sh
+npm create astro@latest -- --template basics
 ```
-{
-	message: dog-img-url
-	status: success
-}
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+│   └── favicon.svg
+├── src
+│   ├── assets
+│   │   └── astro.svg
+│   ├── components
+│   │   └── Welcome.astro
+│   ├── layouts
+│   │   └── Layout.astro
+│   └── pages
+│       └── index.astro
+└── package.json
 ```
-States are handled like the following:
-1. Loading: Displays `Loading...` and uses the fetch API
-2. Success: Checks the HTTP response is valid and the URL is valid. The URL is appended to the card's image array. The new dog image is displayed through the DOM without reloading. The status is updated showing the dog was added and the current index and total image numbers.
-3. Failure: The status shows an error message and the button is reenabled to let the user try again. The project images are unchanged.
+
+To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

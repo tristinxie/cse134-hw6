@@ -1,0 +1,24 @@
+---
+import Me from '../assets/me.jpg';
+import MeWide from '../assets/me_wide.jpg';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout>
+  <article>
+    <section class="me-section">
+      <picture>
+        <source srcset={MeWide.src} media="(width >= 500px)">
+        <img height="300" src={Me.src} alt="Tristin Xie picture">
+      </picture>
+    </section>
+    <h1>My Profile</h1>
+    <p>
+      Hi! My name is Tristin Xie. I am a student at UC San Diego. I am passionate in computer science and learning web
+      development!
+      This website is for me to express my thoughts on the tech field and showcase my portfolio. It will also be the
+      place where I demo
+      and experiment with web features. If you are interested in my work, please take a look around the site! You can
+      also contact me anytime!
+    </p>
+  </article>
+</Layout>
