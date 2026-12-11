@@ -246,10 +246,8 @@ a:focus, input:focus, select:focus, textarea:focus, button:focus {
 	overflow-wrap: break-word;
 }
 
+
 project-card {
-	display: none;
-}
-project-card:defined {
 	--card-bg: var(--main-color, blue);
 	--card-text: var(--menu-color, white);
 	--card-btn-border: var(--link-color, lightBlue);

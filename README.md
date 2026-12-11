@@ -6,11 +6,8 @@
 ### Question 4 — Respond to a Changed Requirement
 ### Question 5 — Evaluate an AI Code Review
 
-## Node Version
-Tested Node.js version: `v24.15.0`
-
 ## Build and Preview Instructions
-
+Node version: 24.15.0
 
 Install dependencies:
 

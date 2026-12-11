@@ -2,7 +2,7 @@ const toggleButton = document.querySelector("#toggle-details");
 const cards = document.querySelectorAll("project-card");
 
 toggleButton.hidden = false;
-let isExpanded = false;
+let isExpanded = true;
 
 const setDetailsMode = (expanded) => {
 	isExpanded = expanded;
@@ -23,11 +23,7 @@ try {
 	console.warn("Could not read toggle:", error);
 }
 
-if (savedMode === "expanded") {
-	setDetailsMode(true);
-} else {
-	setDetailsMode(false);
-}
+setDetailsMode(savedMode !== "compact");
 toggleButton.addEventListener("click", () => {
 	setDetailsMode(!isExpanded);
 
