@@ -5,22 +5,52 @@ import emcHero2 from "../assets/blog-post-2-hero-2.jpg?url";
 
 export const projects = {
     blogReact: {
+        slug: "the-end-of-react",
         title: "The End of React?",
         description: "This is a blog post about React",
-		link: "/blog-post-1.html",
+        link: "/blog-post-1.html",
         images: [
 			reactHero1,
 			reactHero2
+        ],
+        content: [
+            "<h2>Learning Web Components and My Thoughts</h1>",
+            "<hr>",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
         ]
 
     },
     blogEMC: {
+        slug: "mass-energy-equivalence",
         title: "Einstein's Mass-Energy Equivalence",
         description: "This is what Einstein stated.",
-		link: "/extra-credit.html",
         images: [
 			emcHero1,
 			emcHero2
-        ]
+        ],
+        link: "/extra-credit.html",
+        content: `
+        <math>
+            <mi>E</mi>
+            <mo>=</mo>
+            <mi>m</mi>
+            <msup>
+                <mi>c</mi>
+                <mn>2</mn>
+            </msup>
+        </math>
+
+        <p>
+            MathML has actually been around for a long time, but it was not always supported by every browser.
+            For example, browsers like Chrome and Edge did not fully support MathML for many years.
+            This made it hard for developers to use because their math might work on one browser but not another.
+            More recently, browsers have added better support for MathML, so it is now much easier and more
+            reliable to use on websites.
+        </p>
+    `
     }
 };

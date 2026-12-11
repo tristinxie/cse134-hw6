@@ -1,4 +1,4 @@
 https://github.com/tristinxie/cse134-hw6
 https://clinquant-trifle-6caac9.netlify.app/
-https://clinquant-trifle-6caac9.netlify.app/new-blog/
-https://clinquant-trifle-6caac9.netlify.app/new-blog/
+https://clinquant-trifle-6caac9.netlify.app/blog/
+https://clinquant-trifle-6caac9.netlify.app/

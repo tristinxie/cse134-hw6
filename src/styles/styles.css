@@ -194,7 +194,7 @@ socials-container ul{
 	align-items: center;
 }
 
-article a, article button, project-card a, #toggle-details {
+article a, article button, project-card a, #toggle-details:not([hidden]) {
 	display: inline-block;
 	padding: 0.7em 1em;
 	border-radius: 0.5em;
@@ -270,7 +270,7 @@ project-card h2 {
 	overflow-wrap: break-word;
 }
 
-project-card img {
+project-card img, .static-project-card img {
 	display: block;
     width: 100%;
     aspect-ratio: 16 / 9;

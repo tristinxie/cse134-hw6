@@ -53,7 +53,7 @@ class ProjectCard extends HTMLElement {
 
 		buttonGroup.append(prevButton, nextButton);
 
-		readButton.setAttribute("href", this.project.link);
+		readButton.setAttribute("href", `blog/${this.project.slug}`);
 		readButton.textContent = "Read";
 		this.append(this.titleElem, this.description, this.image, buttonGroup, this.status, readButton);
 		this.renderImage();
