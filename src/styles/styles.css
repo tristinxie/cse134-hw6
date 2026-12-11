@@ -367,6 +367,82 @@ form-field field-error {
 	color: var(--error-color);
 }
 
+github-repos {
+    display: block;
+}
+
+#github-projects {
+    margin-top: 2rem;
+}
+
+#github-controls {
+    margin-bottom: 1rem;
+}
+
+#repo-sort {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--input-background-color);
+    color: var(--text-color);
+    border: 1px solid var(--form-color);
+}
+
+.github-repo-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.github-repo-card {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: 1px solid var(--form-color);
+    padding: 1.25rem;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.github-repo-card h3 {
+    margin-top: 0;
+}
+
+.github-repo-info {
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+github-repos button {
+    padding: 0.7em 1em;
+    border-radius: 0.5em;
+    background-color: var(--accent-color);
+    color: var(--main-color);
+    border: none;
+    cursor: pointer;
+}
+
+github-repos button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.github-repo-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.language-tag {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+    border: 1px solid var(--form-color);
+    padding: 0.3rem 0.7rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 60rem) {
 	article {
 		flex-direction: column-reverse;

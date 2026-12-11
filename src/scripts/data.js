@@ -52,5 +52,25 @@ export const projects = {
             reliable to use on websites.
         </p>
     `
+    },
+
+    blogTest: {
+        slug: "test-blog",
+        title: "Test Blog",
+        description: "This is a test",
+        images: [
+			emcHero1,
+			emcHero2
+        ],
+        link: "/extra-credit.html",
+        content: [
+            "<h2>Testing</h1>",
+            "<hr>",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
+        ]
     }
 };

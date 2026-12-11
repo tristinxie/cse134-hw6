@@ -21,5 +21,13 @@ import Layout from '../layouts/Layout.astro';
         <project-card project="blogEMC" compact></project-card>
       </section>
     </section>
+    <section>
+      <h2>Featured Posts</h2>
+      <featured-posts aria-busy="true" aria-describedby="progress-bar">
+        No featured posts
+      </featured-posts>
+
+      <progress id="progress-bar" aria-label="Content loading…"></progress>
+    </section>
   </article>
 </Layout>
