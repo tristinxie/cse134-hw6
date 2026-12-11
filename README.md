@@ -1,77 +1,54 @@
-# Homework 5: Astro Exercise
-## Pages
-- Home: /
-- About: /profile/
+# CSE 134B Homework 6
+## Portfolio Walkthrough
+### Question 1 — Visitor Task and Design Decisions
+### Question 2 — Testing and Failure Recovery
+### Question 3 — Technical Explanation
+### Question 4 — Respond to a Changed Requirement
+### Question 5 — Evaluate an AI Code Review
 
-Other pages are linked in nav but do not work.
+## Build and Preview Instructions
 
-## Shared Component
-The footer is defined `src/components/Footer.astro` and is used by both pages.
+Node.js version tested: v24.15.0
 
-## Run Instructions
 Install dependencies:
-```
-npm install
+
+```bash
+npm ci
 ```
 
-Start dev server:
-```
-npm run dev
-```
+Build:
 
-Build static site:
-```
+```bash
 npm run build
 ```
 
-Preview generated site:
-```
+Preview:
+
+```bash
 npm run preview
 ```
 
-# Astro Starter Kit: Basics
+Generated output directory: `dist/`
 
-```sh
-npm create astro@latest -- --template basics
-```
+## Rebuild Checks
+### Part 1 - Shared Layout
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Shared layout: `src/layouts/Layout.astro`
+- Shared navigation: `src/components/Nav.astro`
+- Shared footer: `src/components/Footer.astro`
 
-## 🚀 Project Structure
+Affected deployed pages:
+- [Homepage](https://clinquant-trifle-6caac9.netlify.app/)
+- [Profile](https://clinquant-trifle-6caac9.netlify.app/profile/)
+- [Contact](https://clinquant-trifle-6caac9.netlify.app/contact-form/)
+- [Blog Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
+- [Blog Detail](https://clinquant-trifle-6caac9.netlify.app/blog/the-end-of-react/)
 
-Inside of your Astro project, you'll see the following folders and files:
+### Part 2 - Generated Collection
+- Collection source: `src/scripts/data.js`
+- Collection index: `src/pages/blog/index.astro`
+- Detail page template: `src/pages/blog/[slug].astro`
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Affected deployed pages:
+- [Collection Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
+- [New Detail Page](https://clinquant-trifle-6caac9.netlify.app/blog/test-blog/)
