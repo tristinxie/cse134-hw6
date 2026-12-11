@@ -8,8 +8,22 @@
 
 ## Build and Preview Instructions
 ### Node Version Tested
-24
-24.15
+
+v24
+
+`v24`
+
+v24.15
+
+`v24.15`
+
+24.15.0
+
+v24.15.0
+
+`v24.15.0`
+
+`24.15.0`
 
 Install dependencies:
 
