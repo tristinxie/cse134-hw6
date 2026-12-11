@@ -85,7 +85,7 @@ class GitHubRepos extends HTMLElement {
         this.dispatchEvent(new CustomEvent("languages-loading"));
 
         try {
-            const response = await fetch("https://api.github.com/users/tristinxie/repos?per_page=100&sort=pushed&direction=desc");
+            const response = await fetch("https://api.github.com/users/tristinxie/repos?per_page=10&sort=pushed&direction=desc");
 
             if (!response.ok) {
                 throw new Error(`HTTP error: ${response.status}`);
