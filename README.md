@@ -77,7 +77,7 @@ The GitHub API when unauthenticated has strict limits and blocks fast enough to 
 User should be able to get live or close to live data without any of their interactions breaking the component. The response from the GitHub API could be passed to the user front end to make it more transparent what is going wrong with the component. A toast message can appear which is common UI component for these kinds of messages. Accessible color coding could also indicate the freshness of the data.
 
 #### Technical
-Files that would need to change include `src/pages/index.html` to include the new UI components. `src/scripts/github-repos.js` needs to capture the responses and headers from the server, store them, and then display them to the user. An important message could be the time until they can make a new request that the GitHub API will respond to. We will keep the time stamps but maybe we could improve the display of the information to be more human readable with messages like "last updated 5 minutes ago" instead of the absolute time. When testing the rate limiting responses were HTTP 403 so that is how we'll differentiate the response types.
+Files that would need to change include `src/pages/index.astro` to include the new UI components. `src/scripts/github-repos.js` needs to capture the responses and headers from the server, store them, and then display them to the user. An important message could be the time until they can make a new request that the GitHub API will respond to. We will keep the time stamps but maybe we could improve the display of the information to be more human readable with messages like "last updated 5 minutes ago" instead of the absolute time. When testing the rate limiting responses were HTTP 403 so that is how we'll differentiate the response types.
 ### Question 5 — Evaluate an AI Code Review
 <!-- <img src="./assets/image-0.png" alt="AI prompt 1" width="250">
 <img src="./assets/image-1.png" alt="AI prompt 2" width="250">
@@ -94,6 +94,8 @@ Files that would need to change include `src/pages/index.html` to include the ne
 The AI recommended that I refactor the handler for the next and previous button of the project card image carousel. Although the suggestion makes sense, I wouldn't touch it unless there's a design decision where this change is necessary. I may keep a note in the code or backlog about this suggestion.
 
 ## Extra Credit - Explorer SPA
+Deployed SPA: [https://clinquant-trifle-6caac9.netlify.app/explorer/](https://clinquant-trifle-6caac9.netlify.app/explorer/)
+
 Using the same collection of data for my blog index page and project cards, this explorer SPA can search for posts by keywords without reloading the page.
 
 Search is defined in `src/pages/explorer.astro` and the submit handler is in `src/scripts/explorer.js`. The handler calls `event.preventDefault()` and sends a request to https://api.oq-134b.site/validate-inputs with:

@@ -618,3 +618,16 @@ github-repos button:disabled {
 		width: 100%;
 	}
 }
+
+@media (max-width: 60rem) {
+  #me-picture {
+    width: min(100%, 320px);
+    min-width: 0;
+  }
+
+  #me-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
