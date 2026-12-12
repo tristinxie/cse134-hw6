@@ -32,11 +32,17 @@ User should be able to get live or close to live data without any of their inter
 #### Technical
 Files that would need to change include `src/pages/index.html` to include the new UI components. `src/scripts/github-repos.js` needs to capture the responses and headers from the server, store them, and then display them to the user. An important message could be the time until they can make a new request that the GitHub API will respond to. We will keep the time stamps but maybe we could improve the display of the information to be more human readable with messages like "last updated 5 minutes ago" instead of the absolute time. When testing the rate limiting responses were HTTP 403 so that is how we'll differentiate the response types.
 ### Question 5 — Evaluate an AI Code Review
-<img src="./assets/image-0.png" alt="Alt text" width="250">
-<img src="./assets/image-1.png" alt="Alt text" width="250">
-<img src="./assets/image-2.png" alt="Alt text" width="250">
-<img src="./assets/image-3.png" alt="Alt text" width="250">
-<img src="./assets/image-4.png" alt="Alt text" width="250">
+<!-- <img src="./assets/image-0.png" alt="AI prompt 1" width="250">
+<img src="./assets/image-1.png" alt="AI prompt 2" width="250">
+<img src="./assets/image-2.png" alt="AI prompt 3" width="250">
+<img src="./assets/image-3.png" alt="AI response 1" width="250">
+<img src="./assets/image-4.png" alt="AI response 2" width="250"> -->
+
+![AI conversation 1](./assets/image-0.png)
+![AI conversation 2](./assets/image-1.png)
+![AI conversation 3](./assets/image-2.png)
+![AI conversation 4](./assets/image-3.png)
+![AI conversation 5](./assets/image-4.png)
 
 The AI recommended that I refactor the handler for the next and previous button of the project card image carousel. Although the suggestion makes sense, I wouldn't touch it unless there's a design decision where this change is necessary. I may keep a note in the code or backlog about this suggestion.
 
