@@ -1,0 +1,124 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { projects } from "../scripts/data.js";
+
+const entries = Object.values(projects);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout>
+	<section id="project-explorer">
+		<h1>Project Explorer</h1>
+
+		<section id="search-view" hidden>
+			<h2>Search Projects</h2>
+			<form id="explorer-form">
+				<label for="topic">Keywords:</label>
+				<input
+					id="topic"
+					name="topic"
+					type="search"
+					placeholder="React, Einstein, MathML..."
+					required
+				/>
+				<button id="search-button" type="submit">
+					Search
+				</button>
+			</form>
+		</section>
+
+		<section id="result-view" hidden>
+			<h2 id="result-title" tabindex="-1">
+				Search Results
+			</h2>
+			<button id="edit-search" type="button">
+				Change Search
+			</button>
+		</section>
+
+		<p id="explorer-status" role="status"></p>
+
+		<ul id="explorer-list">
+			{entries.map((entry) => (
+				<li
+					data-search={`${entry.title} ${entry.description} ${entry.slug}`}
+				>
+					<h3>
+						<a href={`${base}/blog/${entry.slug}/`}>
+							{entry.title}
+						</a>
+					</h3>
+					<p>{entry.description}</p>
+				</li>
+			))}
+		</ul>
+
+		<noscript>
+			<p>
+				JavaScript is required for searching. You can still browse all
+				entries above.
+			</p>
+		</noscript>
+
+		<div class="explorer-navigation">
+			<a href={`${base}/blog/`}>View all blog posts</a>
+			<a href={`${base}/`}>Return to homepage</a>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	import "../scripts/explorer.js";
+</script>
+
+<style>
+	#project-explorer {
+		width: 100%;
+	}
+
+	#project-explorer [hidden] {
+		display: none !important;
+	}
+
+	#explorer-form {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	#topic {
+		background-color: var(--input-background-color);
+		color: var(--text-color);
+		border: 1px solid var(--form-color);
+		border-radius: 0.5rem;
+		padding: 0.5em 0.8em;
+		font: inherit;
+		width: 18rem;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+
+	#explorer-list {
+		list-style: none;
+		display: grid;
+		gap: 1rem;
+		padding: 0;
+	}
+
+	#explorer-list li {
+		border: 1px solid var(--form-color);
+		border-radius: 0.75rem;
+		padding: 1rem;
+		overflow-wrap: anywhere;
+	}
+
+	#explorer-status {
+		min-height: 1.5rem;
+	}
+
+	#project-explorer :focus-visible {
+		outline: 2px solid var(--text-color);
+		outline-offset: 4px;
+	}
+</style>

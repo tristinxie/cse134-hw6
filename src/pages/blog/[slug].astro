@@ -21,7 +21,7 @@ const { project } = Astro.props;
 
 		<p>{project.description}</p>
 
-		<img src={project.images[0]} alt={project.title} />
+		<img class="blog-hero" src={project.images[0]} alt={project.title} />
 		<section class="article-content" set:html={project.content}></section>
 		<a href="/blog">Back</a>
 	</article>

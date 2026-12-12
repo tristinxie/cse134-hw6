@@ -1,4 +1,51 @@
 # CSE 134B Homework 6
+## Build and Preview Instructions
+Node version tested: `v24.15.0`
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+Preview:
+
+```bash
+npm run preview
+```
+
+Generated output directory: `dist/`
+
+## Rebuild Checks
+### Part 1 - Shared Layout
+
+- Shared layout: `src/layouts/Layout.astro`
+- Shared navigation: `src/components/Nav.astro`
+- Shared footer: `src/components/Footer.astro`
+
+Affected deployed pages:
+- [Homepage](https://clinquant-trifle-6caac9.netlify.app/)
+- [Profile](https://clinquant-trifle-6caac9.netlify.app/profile/)
+- [Contact](https://clinquant-trifle-6caac9.netlify.app/contact-form/)
+- [Blog Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
+- [Blog Detail](https://clinquant-trifle-6caac9.netlify.app/blog/the-end-of-react/)
+
+### Part 2 - Generated Collection
+- Collection source: `src/scripts/data.js`
+- Collection index: `src/pages/blog/index.astro`
+- Detail page template: `src/pages/blog/[slug].astro`
+
+Affected deployed pages:
+- [Collection Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
+- [New Detail Page](https://clinquant-trifle-6caac9.netlify.app/blog/test-blog/)
+
+
 ## Portfolio Walkthrough
 ### Question 1 — Visitor Task and Design Decisions
 This website is my personal portfolio. It serves as a living business card and as a home for my projects and my thoughts through my blog. One potential user is a recruiter, who is interested in my projects. Right in my home page, the custom `github-repos` shows at a glance the current projects I am working on. `github-controls` allow the recruiter to filter it down to the languages they are interested in hiring for. 
@@ -46,51 +93,19 @@ Files that would need to change include `src/pages/index.html` to include the ne
 
 The AI recommended that I refactor the handler for the next and previous button of the project card image carousel. Although the suggestion makes sense, I wouldn't touch it unless there's a design decision where this change is necessary. I may keep a note in the code or backlog about this suggestion.
 
-## Build and Preview Instructions
-Node version tested: `v24.15.0`
+## Extra Credit - Explorer SPA
+Using the same collection of data for my blog index page and project cards, this explorer SPA can search for posts by keywords without reloading the page.
 
-Install dependencies:
+Search is defined in `src/pages/explorer.astro` and the submit handler is in `src/scripts/explorer.js`. The handler calls `event.preventDefault()` and sends a request to https://api.oq-134b.site/validate-inputs with:
+```
+Method: POST
 
-```bash
-npm ci
+Header: Content-Type: application/json
+
+Body: JSON.stringify({ inputs: { topic } })
 ```
 
-Build:
-
-```bash
-npm run build
-```
-
-Preview:
-
-```bash
-npm run preview
-```
-
-Generated output directory: `dist/`
-
-## Rebuild Checks
-### Part 1 - Shared Layout
-
-- Shared layout: `src/layouts/Layout.astro`
-- Shared navigation: `src/components/Nav.astro`
-- Shared footer: `src/components/Footer.astro`
-
-Affected deployed pages:
-- [Homepage](https://clinquant-trifle-6caac9.netlify.app/)
-- [Profile](https://clinquant-trifle-6caac9.netlify.app/profile/)
-- [Contact](https://clinquant-trifle-6caac9.netlify.app/contact-form/)
-- [Blog Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
-- [Blog Detail](https://clinquant-trifle-6caac9.netlify.app/blog/the-end-of-react/)
-
-### Part 2 - Generated Collection
-- Collection source: `src/scripts/data.js`
-- Collection index: `src/pages/blog/index.astro`
-- Detail page template: `src/pages/blog/[slug].astro`
-
-Affected deployed pages:
-- [Collection Index](https://clinquant-trifle-6caac9.netlify.app/blog/)
-- [New Detail Page](https://clinquant-trifle-6caac9.netlify.app/blog/test-blog/)
+The request is checked similar to our other components and then the URL and the collection of posts are filtered based on the keyword. Without `preventDefault()` the browser would submit and reload the page, making the SPA not work. `history.pushState()` is used to support sharable query string search URLs. Error messages of the API are displayed to the user and when JS is off the user is informed it is needed for search but they can still browse all the posts.
 
 ---
 
