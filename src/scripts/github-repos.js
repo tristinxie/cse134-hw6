@@ -85,7 +85,8 @@ class GitHubRepos extends HTMLElement {
         this.dispatchEvent(new CustomEvent("languages-loading"));
 
         try {
-            const response = await fetch("https://api.github.com/users/tristinxie/repos?per_page=10&sort=pushed&direction=desc");
+            // const response = await fetch("https://api.github.com/users/tristinxie/repos?per_page=10&sort=pushed&direction=desc");
+            const response = await fetch("/mock/repos.json");
 
             if (!response.ok) {
                 throw new Error(`HTTP error: ${response.status}`);
@@ -147,7 +148,8 @@ class GitHubRepos extends HTMLElement {
     }
 
     async fetchLanguages(repo) {
-        const response = await fetch(`https://api.github.com/repos/tristinxie/${encodeURIComponent(repo.name)}/languages`);
+        // const response = await fetch(`https://api.github.com/repos/tristinxie/${encodeURIComponent(repo.name)}/languages`);
+        const response = await fetch(`/mock/${encodeURIComponent(repo.name)}.json`);
 
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
