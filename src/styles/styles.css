@@ -210,6 +210,10 @@ picture img {
 	margin-left: auto;
 }
 
+img { 
+	max-width: 100%; 
+	height: auto; 
+}
 nav a:hover:not(.main-logo), nav button:hover {
 	background-color: var(--accent-color);
 	color: var(--main-color);
@@ -260,6 +264,7 @@ project-card {
 	background-color: var(--card-bg, darkBlue);
 	border-radius: 1rem;
 	width: var(--post-card-width);
+	max-width: 100%;
 	padding: 2rem;
 	border: 1px solid var(--card-border-color);
 }

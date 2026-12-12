@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<Layout>
+<Layout title={`${project.title} | Tristin Xie`}>
 	<article>
 		<h1>{project.title}</h1>
 

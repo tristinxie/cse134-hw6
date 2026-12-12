@@ -2,6 +2,7 @@
 import '../styles/styles.css';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+const { title = 'Tristin Xie' } = Astro.props;
 ---
 
 <!doctype html>
@@ -9,15 +10,13 @@ import Nav from '../components/Nav.astro';
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
 
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Tristin Xie Home Page</title>
-		<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
 		<!-- <script src="theme.js" defer></script> -->
 		<script is:inline>
 			try {

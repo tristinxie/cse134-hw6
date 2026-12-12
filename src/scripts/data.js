@@ -14,7 +14,7 @@ export const projects = {
 			reactHero2
         ],
         content: [
-            "<h2>Learning Web Components and My Thoughts</h1>",
+            "<h2>Learning Web Components and My Thoughts</h2>",
             "<hr>",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
@@ -64,7 +64,7 @@ export const projects = {
         ],
         link: "/extra-credit.html",
         content: [
-            "<h2>Testing</h1>",
+            "<h2>Testing</h2>",
             "<hr>",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi atque deserunt, quisquam magnam in error itaque, hic doloribus consequatur pariatur repudiandae tempora libero labore amet a culpa, ratione nemo veritatis.",
