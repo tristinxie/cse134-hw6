@@ -426,7 +426,6 @@ github-repos button:disabled {
     flex-wrap: wrap;
     gap: 0.5rem;
 }
-
 .language-tag {
     background-color: var(--hover-bg);
     color: var(--text-color);
@@ -434,6 +433,9 @@ github-repos button:disabled {
     padding: 0.3rem 0.7rem;
     border-radius: 1rem;
     font-size: 0.85rem;
+}
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 60rem) {
