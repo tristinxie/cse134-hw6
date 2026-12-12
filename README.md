@@ -12,10 +12,33 @@ There is one layout for the website for a uniform style across our Multi-Page Ap
 The generator produces the nav, footer, blog posts, project cards at build time. When a user uses a component their local browser uses JavaScript to manipulate the DOM for dynamic changes.
 
 ### Question 2 — Testing and Failure Recovery
+The new web component tries its best to show repo cards when it can. The request chain starts with the real GitHub API, then it caches the results for one hour, then if it fails because repos don't change much I included a bundled data of my current repos for grading purposes. The GitHub API has strict limits that can block you if you use it too much from one IP. Finally if all else fails a message takes the place of the repo boxes saying the request failed. Each way of getting data has a specific message like fetched live data, cached data, bundled data with a timestamp.
+
+The button beneath the component allows users to manually fetch live data. If the request fails it turns into a retry button.
+
+When JavaScript is disabled, a message informing the user that they need to turn on JavaScript to have the repo cards loaded in is shown, but they always directly go to GitHub and check out my profile with the final link at the bottom.
 
 ### Question 3 — Technical Explanation
+B. Fetch and Error Handling
+`fetch()` doesn't go to `catch` on 404 because a 404 is a valid response from the server and isn't a rejection of the Promise. To make it go to `catch` the `github-repo` component explicitly throws when it is not `ok` which means its not in the 200.
+
 ### Question 4 — Respond to a Changed Requirement
+A. The API Is Frequently Unavailable.
+Problem
+The GitHub API when unauthenticated has strict limits and blocks fast enough to affect the user experience if nothing is done. Local storage caching and clear communication about which version of the data the user is seeing is already done, but there remains many issues. One issue is that the user can break the API by clicking the refresh button too many times and getting timed out. The API resets once per hour so it is noticeable.
+##### Design
+User should be able to get live or close to live data without any of their interactions breaking the component. The response from the GitHub API could be passed to the user front end to make it more transparent what is going wrong with the component. A toast message can appear which is common UI component for these kinds of messages. Accessible color coding could also indicate the freshness of the data.
+
+#### Technical
+Files that would need to change include `src/pages/index.html` to include the new UI components. `src/scripts/github-repos.js` needs to capture the responses and headers from the server, store them, and then display them to the user. An important message could be the time until they can make a new request that the GitHub API will respond to. We will keep the time stamps but maybe we could improve the display of the information to be more human readable with messages like "last updated 5 minutes ago" instead of the absolute time. When testing the rate limiting responses were HTTP 403 so that is how we'll differentiate the response types.
 ### Question 5 — Evaluate an AI Code Review
+<img src="./assets/image-0.png" alt="Alt text" width="250">
+<img src="./assets/image-1.png" alt="Alt text" width="250">
+<img src="./assets/image-2.png" alt="Alt text" width="250">
+<img src="./assets/image-3.png" alt="Alt text" width="250">
+<img src="./assets/image-4.png" alt="Alt text" width="250">
+
+The AI recommended that I refactor the handler for the next and previous button of the project card image carousel. Although the suggestion makes sense, I wouldn't touch it unless there's a design decision where this change is necessary. I may keep a note in the code or backlog about this suggestion.
 
 ## Build and Preview Instructions
 Node version tested: `v24.15.0`
