@@ -8,7 +8,6 @@ export const projects = {
         slug: "the-end-of-react",
         title: "The End of React?",
         description: "This is a blog post about React",
-        link: "/blog-post-1.html",
         images: [
 			reactHero1,
 			reactHero2
@@ -32,7 +31,6 @@ export const projects = {
 			emcHero1,
 			emcHero2
         ],
-        link: "/extra-credit.html",
         content: `
         <math>
             <mi>E</mi>

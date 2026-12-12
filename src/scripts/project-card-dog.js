@@ -40,9 +40,6 @@ class ProjectCard extends HTMLElement {
 		const prevButton = document.createElement("button");
 		const nextButton = document.createElement("button");
 
-		const readButton = document.createElement("a");
-
-
 		this.titleElem.textContent = this.project.title;
 		this.description.textContent = this.project.description;
 
@@ -62,9 +59,7 @@ class ProjectCard extends HTMLElement {
 
 		buttonGroup.append(prevButton, nextButton);
 
-		readButton.setAttribute("href", this.project.link);
-		readButton.textContent = "Read";
-		this.append(this.titleElem, this.description, this.image, buttonGroup, this.status, readButton, this.dogButton);
+		this.append(this.titleElem, this.description, this.image, buttonGroup, this.status, this.dogButton);
 		this.renderImage();
 		this.updateCompactMode();
 	}
