@@ -1,6 +1,8 @@
 
 const CACHE_KEY = "github-repos-cache";
 const CACHE_DURATION = 60 * 60 * 1000;
+const API_BASE = "https://api.github.com";
+const USERNAME = "tristinxie";
 
 class GitHubRepos extends HTMLElement {
     static get observedAttributes() {
@@ -45,11 +47,15 @@ class GitHubRepos extends HTMLElement {
         }
     }
 
+    isValidSnapshot(data) {
+        return data && Number.isFinite(data.timestamp) && Array.isArray(data.repos) && data.repos.every(repo => typeof repo.name === "string" && Array.isArray(repo.languages) && repo.languages.every(language => typeof language === "string"));
+    }
+
     loadCache(allowExpired = false) {
         try {
             const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
 
-            if (cached && Array.isArray(cached.repos) && Number.isFinite(cached.timestamp) && (allowExpired || Date.now() - cached.timestamp < CACHE_DURATION)) {
+            if (this.isValidSnapshot(cached) && (allowExpired || Date.now() - cached.timestamp < CACHE_DURATION)) {
                 return cached;
             }
         } catch (error) {
@@ -60,10 +66,7 @@ class GitHubRepos extends HTMLElement {
     }
 
     saveCache() {
-        this.snapshot = {
-            timestamp: Date.now(),
-            repos: this.repos
-        };
+        this.snapshot = { timestamp: Date.now(), repos: this.repos };
 
         try {
             localStorage.setItem(CACHE_KEY, JSON.stringify(this.snapshot));
@@ -72,12 +75,26 @@ class GitHubRepos extends HTMLElement {
         }
     }
 
+    async loadBackup() {
+        try {
+            const response = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/mock/github-repos.json`, { signal: AbortSignal.timeout(5000) });
+
+            if (!response.ok) return null;
+
+            const data = await response.json();
+
+            return this.isValidSnapshot(data) ? data : null;
+        } catch (error) {
+            console.error("Unable to load backup:", error);
+            return null;
+        }
+    }
+
     async fetchRepos() {
         if (this.retryButton.disabled) return;
 
         this.status.textContent = "Loading repositories...";
         this.retryButton.disabled = true;
-
         this.repos = null;
         this.repoList.replaceChildren();
         this.resultCount.textContent = "";
@@ -85,8 +102,8 @@ class GitHubRepos extends HTMLElement {
         this.dispatchEvent(new CustomEvent("languages-loading"));
 
         try {
-            // const response = await fetch("https://api.github.com/users/tristinxie/repos?per_page=10&sort=pushed&direction=desc");
-            const response = await fetch("/mock/repos.json");
+            const signal = AbortSignal.timeout(15000);
+            const response = await fetch(`${API_BASE}/users/${USERNAME}/repos?per_page=10&sort=pushed&direction=desc`, { signal });
 
             if (!response.ok) {
                 throw new Error(`HTTP error: ${response.status}`);
@@ -104,32 +121,30 @@ class GitHubRepos extends HTMLElement {
             this.status.textContent = "Loading languages...";
 
             for (const repo of repos) {
-                results.push({
-                    ...repo,
-                    languages: await this.fetchLanguages(repo)
-                });
+                results.push({ ...repo, languages: await this.fetchLanguages(repo, signal) });
             }
 
             this.repos = results;
             this.saveCache();
 
-            this.status.textContent = `Successfully retrieved GitHub data at ${new Date(this.snapshot.timestamp).toLocaleString()}.`;
+            this.status.textContent = `Successfully retrieved live GitHub data at ${new Date(this.snapshot.timestamp).toLocaleString()}.`;
 
             this.publishLanguages();
             this.renderRepos();
 
             this.retryButton.textContent = "Refresh repositories";
-
         } catch (error) {
-            console.error(error);
+            console.error("GitHub API request failed:", error);
 
             const cached = this.loadCache(true) || this.snapshot;
+            const backup = cached || await this.loadBackup();
 
-            if (cached) {
-                this.snapshot = cached;
-                this.repos = cached.repos;
+            if (backup) {
+                this.repos = backup.repos;
 
-                this.status.textContent = `Unable to fetch live data. Showing cached results from ${new Date(cached.timestamp).toLocaleString()}.`;
+                const source = cached ? "cached results" : "bundled backup results";
+                console.log(source)
+                this.status.textContent = `Unable to fetch live GitHub data. Showing ${source} from ${new Date(backup.timestamp).toLocaleString()}.`;
 
                 this.publishLanguages();
                 this.renderRepos();
@@ -137,19 +152,17 @@ class GitHubRepos extends HTMLElement {
                 this.repos = null;
                 this.repoList.replaceChildren();
                 this.resultCount.textContent = "";
-                this.status.textContent = "Unable to load repositories. Please try again later.";
+                this.status.textContent = "Unable to load repositories. Please try again later or visit my GitHub profile.";
             }
 
             this.retryButton.textContent = "Retry";
-
         } finally {
             this.retryButton.disabled = false;
         }
     }
 
-    async fetchLanguages(repo) {
-        // const response = await fetch(`https://api.github.com/repos/tristinxie/${encodeURIComponent(repo.name)}/languages`);
-        const response = await fetch(`/mock/${encodeURIComponent(repo.name)}.json`);
+    async fetchLanguages(repo, signal) {
+        const response = await fetch(`${API_BASE}/repos/${USERNAME}/${encodeURIComponent(repo.name)}/languages`, { signal });
 
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
@@ -196,13 +209,11 @@ class GitHubRepos extends HTMLElement {
         languages.className = "github-repo-languages";
 
         link.textContent = repo.name;
-        link.href = `https://github.com/tristinxie/${encodeURIComponent(repo.name)}`;
+        link.href = `https://github.com/${USERNAME}/${encodeURIComponent(repo.name)}`;
 
-        lastPush.textContent = repo.pushed_at
-            ? `Last pushed: ${new Date(repo.pushed_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`
-            : "Last push date unavailable";
+        lastPush.textContent = repo.pushed_at ? `Last pushed: ${new Date(repo.pushed_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}` : "Last push date unavailable";
 
-        stars.textContent = `★ ${repo.stargazers_count}`;
+        stars.textContent = `★ ${repo.stargazers_count ?? 0}`;
 
         const topLanguages = repo.languages.slice(0, 3);
         const selectedLanguage = this.getAttribute("language");
@@ -234,7 +245,7 @@ class GitHubRepos extends HTMLElement {
         if (this.repos === null || !this.repoList) return;
 
         const filteredRepos = this.getFilteredRepos();
-        const visibleRepos = filteredRepos.slice(0, 5);
+        const visibleRepos = filteredRepos.slice(0, 6);
 
         this.repoList.replaceChildren();
 

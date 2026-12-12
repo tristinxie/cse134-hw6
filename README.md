@@ -1,7 +1,18 @@
 # CSE 134B Homework 6
 ## Portfolio Walkthrough
 ### Question 1 — Visitor Task and Design Decisions
+This website is my personal portfolio. It serves as a living business card and as a home for my projects and my thoughts through my blog. One potential user is a recruiter, who is interested in my projects. Right in my home page, the custom `github-repos` shows at a glance the current projects I am working on. `github-controls` allow the recruiter to filter it down to the languages they are interested in hiring for. 
+
+The dropdown automatically populates with the languages I demonstrated experience in with my projects.
+
+The web component in the homepage makes it front and center for users to interact and make use of. The goal is to impress visitors of the site so it is the perfect place for it. If they want to dig deeper in a project I spent more time on, they can click on my blog in the nav to see if there's a write up on it.
+
+There is one layout for the website for a uniform style across our Multi-Page Application. The Layout in `src/layouts/Layout.astro` is wrapped around all the webpages. The Layout creates the `src/components/Footer` and `src/components/Nav` for all the webpages. This makes it easy to change things in the footer and nav and for it to globally change all of them.
+
+The generator produces the nav, footer, blog posts, project cards at build time. When a user uses a component their local browser uses JavaScript to manipulate the DOM for dynamic changes.
+
 ### Question 2 — Testing and Failure Recovery
+
 ### Question 3 — Technical Explanation
 ### Question 4 — Respond to a Changed Requirement
 ### Question 5 — Evaluate an AI Code Review
