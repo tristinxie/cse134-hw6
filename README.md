@@ -7,7 +7,7 @@
 ### Question 5 — Evaluate an AI Code Review
 
 ## Build and Preview Instructions
-### Node Version Tested
+24.15.0
 
 v24
 
